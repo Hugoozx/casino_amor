@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>❤️ Casino del Amor</title>
+<meta name="description" content="Un pequeño casino romántico hecho con cariño, solo para ti.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<!-- Tipografías: una serif ornamentada tipo marquesina de casino, una cursiva de carta de amor y una sans limpia para la interfaz -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LIBRERÍA DE ÍCONOS SVG — símbolos de la tragamonedas
+     Todos los íconos se dibujan a mano en SVG (nada de emojis planos)
+     y se reutilizan mediante <use> en los rodillos, la tarjeta de
+     premio y los cupones finales.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+
+    <!-- ❤️ Beso — corazón brillante con destello -->
+    <symbol id="icon-beso" viewBox="0 0 64 64">
+      <linearGradient id="g-beso" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF7A93"/>
+        <stop offset=".55" stop-color="#FF2E52"/>
+        <stop offset="1" stop-color="#B8102E"/>
+      </linearGradient>
+      <path fill="url(#g-beso)" d="M32 55 C32 55 5 38 5 19.5 C5 9.7 12.9 3 21.5 3 C26.6 3 30.6 5.9 32 10.8 C33.4 5.9 37.4 3 42.5 3 C51.1 3 59 9.7 59 19.5 C59 38 32 55 32 55 Z"/>
+      <path d="M18 15 C21 12.5 25 12.5 27 15.5" stroke="#FFE3E9" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+      <g fill="#FFE9A8">
+        <path d="M49 8 l1.6 3.4 3.6 1.1 -3.6 1.1 -1.6 3.4 -1.6 -3.4 -3.6 -1.1 3.6 -1.1 Z"/>
+        <circle cx="12" cy="30" r="1.6"/>
+      </g>
+    </symbol>
+
+    <!-- ☎️ Llamada — auricular retro -->
+    <symbol id="icon-telefono" viewBox="0 0 64 64">
+      <linearGradient id="g-tel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFE9A8"/>
+        <stop offset="1" stop-color="#C8102E"/>
+      </linearGradient>
+      <path fill="url(#g-tel)" stroke="#FFE9A8" stroke-width="1.5" d="M21 12 C16.5 12 13.7 15.6 14.9 20 C18 31.4 25.4 42.2 36.9 50.7 C41 53.7 46.4 52.9 49 48.9 L51.6 44.9 C53 42.7 52.4 39.8 50.2 38.3 L43.4 33.7 C41.3 32.3 38.5 32.6 36.7 34.4 L34.6 36.5 C29 32.8 24.6 28 21.6 22.1 L23.9 20.1 C25.8 18.4 26.2 15.6 24.9 13.4 L21 12 Z"/>
+      <circle cx="46" cy="17" r="7" fill="none" stroke="#FFE9A8" stroke-width="2" opacity=".85"/>
+      <path d="M46 13.5v3.5l2.4 2.4" stroke="#FFE9A8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 🎬 Película — claqueta -->
+    <symbol id="icon-claqueta" viewBox="0 0 64 64">
+      <linearGradient id="g-clap" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFE9A8"/>
+        <stop offset="1" stop-color="#B8860B"/>
+      </linearGradient>
+      <rect x="9" y="26" width="46" height="30" rx="3" fill="url(#g-clap)"/>
+      <g stroke="#3A0A12" stroke-width="0">
+        <rect x="9" y="15" width="46" height="10" rx="2" fill="#C8102E" transform="rotate(-8 32 20)"/>
+      </g>
+      <g fill="#3A0A12" transform="rotate(-8 32 20)">
+        <rect x="9" y="15" width="6" height="10"/>
+        <rect x="19" y="15" width="6" height="10"/>
+        <rect x="29" y="15" width="6" height="10"/>
+        <rect x="39" y="15" width="6" height="10"/>
+        <rect x="49" y="15" width="6" height="10"/>
+      </g>
+      <path fill="#3A0A12" opacity=".55" d="M32 55 c8 -1 8 -14 0 -14 c-8 0 -8 13 0 14 Z"/>
+    </symbol>
+
+    <!-- 🎮 Videojuego — control -->
+    <symbol id="icon-control" viewBox="0 0 64 64">
+      <linearGradient id="g-ctrl" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF7A93"/>
+        <stop offset="1" stop-color="#C8102E"/>
+      </linearGradient>
+      <path fill="url(#g-ctrl)" d="M18 22 h28 c7 0 12 5.6 12 13 c0 7 -3.6 15 -9 15 c-4 0 -5.4 -5 -9 -6.5 c-2.6 -1.1 -8.4 -1.1 -11 0 c-3.6 1.5 -5 6.5 -9 6.5 c-5.4 0 -9 -8 -9 -15 c0 -7.4 5 -13 12 -13 Z"/>
+      <g stroke="#FFE9A8" stroke-width="2.4" stroke-linecap="round">
+        <path d="M24 30 v8"/>
+        <path d="M20 34 h8"/>
+      </g>
+      <circle cx="45" cy="31" r="2.4" fill="#FFE9A8"/>
+      <path d="M40 37 c1.4 -1.4 3.6 -1.4 5 0 c1.4 1.4 1.4 3.6 0 5 c-1.4 1.4 -3.6 1.4 -5 0 c-1.4 -1.4 -1.4 -3.6 0 -5 Z" fill="#FFE9A8"/>
+    </symbol>
+
+    <!-- 💌 Carta — sobre con sello de corazón -->
+    <symbol id="icon-carta" viewBox="0 0 64 64">
+      <linearGradient id="g-carta" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF8F0"/>
+        <stop offset="1" stop-color="#FFE9A8"/>
+      </linearGradient>
+      <rect x="6" y="16" width="52" height="36" rx="4" fill="url(#g-carta)" stroke="#B8860B" stroke-width="1.5"/>
+      <path d="M8 18 L32 39 L56 18" fill="none" stroke="#B8860B" stroke-width="2"/>
+      <path fill="#C8102E" d="M32 30 C32 30 24 25.4 24 19.9 C24 16.6 26.6 14.5 29.4 14.5 C31 14.5 32.4 15.4 32 17.4 C31.6 15.4 33 14.5 34.6 14.5 C37.4 14.5 40 16.6 40 19.9 C40 25.4 32 30 32 30 Z"/>
+    </symbol>
+
+    <!-- 🎤 Nota de voz — micrófono -->
+    <symbol id="icon-microfono" viewBox="0 0 64 64">
+      <linearGradient id="g-mic" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFE9A8"/>
+        <stop offset="1" stop-color="#C8102E"/>
+      </linearGradient>
+      <rect x="24" y="8" width="16" height="26" rx="8" fill="url(#g-mic)"/>
+      <path d="M17 26 c0 9.4 6.7 16 15 16 c8.3 0 15 -6.6 15 -16" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 42 v9 M24 51 h16" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#FFE9A8" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+        <path d="M46 20 c2.6 2 2.6 8 0 10"/>
+        <path d="M51 16 c4.6 3.8 4.6 15 0 19"/>
+      </g>
+    </symbol>
+
+    <!-- 🌙 Dormir en llamada — luna y estrellas -->
+    <symbol id="icon-luna" viewBox="0 0 64 64">
+      <linearGradient id="g-luna" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFE9A8"/>
+        <stop offset="1" stop-color="#FFC94A"/>
+      </linearGradient>
+      <path fill="url(#g-luna)" d="M40 8 C28 8 18 18 18 30 C18 42 28 52 40 52 C44 52 47.8 51 51 49.2 C42 47.8 34.8 39.7 34.8 30 C34.8 20.3 42 12.2 51 10.8 C47.8 9 44 8 40 8 Z"/>
+      <g fill="#FFF8F0">
+        <path d="M14 16 l1.3 2.8 2.9 0.9 -2.9 0.9 -1.3 2.8 -1.3 -2.8 -2.9 -0.9 2.9 -0.9 Z"/>
+      </g>
+      <g fill="#C8102E" font-family="sans-serif" font-weight="700">
+        <text x="42" y="24" font-size="7">z</text>
+        <text x="47" y="18" font-size="9">Z</text>
+      </g>
+    </symbol>
+
+    <!-- 📸 Fotos — cámara -->
+    <symbol id="icon-camara" viewBox="0 0 64 64">
+      <linearGradient id="g-cam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF7A93"/>
+        <stop offset="1" stop-color="#B8102E"/>
+      </linearGradient>
+      <rect x="20" y="12" width="14" height="7" rx="2" fill="#FFE9A8"/>
+      <rect x="6" y="18" width="52" height="34" rx="6" fill="url(#g-cam)"/>
+      <circle cx="32" cy="35" r="12" fill="#3A0A12"/>
+      <circle cx="32" cy="35" r="8" fill="#FFE9A8"/>
+      <path d="M28 32 c1.4 -1.4 3.6 -1.4 5 0 c1.4 1.4 1.4 3.6 0 5" fill="none" stroke="#C8102E" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="49" cy="24" r="2.2" fill="#FFF8F0"/>
+    </symbol>
+
+    <!-- 🤍 Preguntas — burbuja con signo de interrogación -->
+    <symbol id="icon-pregunta" viewBox="0 0 64 64">
+      <linearGradient id="g-preg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF8F0"/>
+        <stop offset="1" stop-color="#E8E1D6"/>
+      </linearGradient>
+      <path fill="url(#g-preg)" stroke="#B8860B" stroke-width="1.5" d="M32 8 C46 8 57 16.8 57 27.5 C57 38.2 46 47 32 47 C29 47 26.1 46.6 23.5 45.9 L12 51 L15.7 40.6 C10.4 36.9 7 32.5 7 27.5 C7 16.8 18 8 32 8 Z"/>
+      <text x="32" y="35" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#C8102E" text-anchor="middle">?</text>
+    </symbol>
+
+    <!-- ⭐ Jackpot — estrella con destellos -->
+    <symbol id="icon-estrella" viewBox="0 0 64 64">
+      <radialGradient id="g-star" cx=".5" cy=".4" r=".7">
+        <stop offset="0" stop-color="#FFF8DA"/>
+        <stop offset=".5" stop-color="#FFC94A"/>
+        <stop offset="1" stop-color="#B8860B"/>
+      </radialGradient>
+      <g stroke="#FFE9A8" stroke-width="2" opacity=".7">
+        <path d="M32 2 v10 M32 52 v10 M2 32 h10 M52 32 h10 M10 10 l7 7 M47 47 l7 7 M54 10 l-7 7 M17 47 l-7 7"/>
+      </g>
+      <path fill="url(#g-star)" d="M32 6 L38.6 24.6 58 26 L42.8 38 48 57 32 46 16 57 21.2 38 6 26 25.4 24.6 Z"/>
+    </symbol>
+
+    <!-- corazón moneda decorativo (usado en reglas / cupones) -->
+    <symbol id="icon-coin-heart" viewBox="0 0 64 64">
+      <radialGradient id="g-coin" cx=".4" cy=".35" r=".8">
+        <stop offset="0" stop-color="#FFE9A8"/>
+        <stop offset="1" stop-color="#B8860B"/>
+      </radialGradient>
+      <circle cx="32" cy="32" r="28" fill="url(#g-coin)" stroke="#FFF8F0" stroke-width="1.5"/>
+      <path fill="#C8102E" d="M32 44 C32 44 17 34.6 17 24.4 C17 19 21.2 15.3 26 15.3 C28.8 15.3 31 16.9 32 19.6 C33 16.9 35.2 15.3 38 15.3 C42.8 15.3 47 19 47 24.4 C47 34.6 32 44 32 44 Z"/>
+    </symbol>
+
+    <!-- Bocina encendida / silenciada (control de audio) -->
+    <symbol id="icon-speaker-on" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M6 24 H18 L33 11 V53 L18 40 H6 Z"/>
+      <path d="M41 21 C47 27 47 37 41 43" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M48 14 C58 25 58 39 48 50" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".75"/>
+    </symbol>
+    <symbol id="icon-speaker-off" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M6 24 H18 L33 11 V53 L18 40 H6 Z"/>
+      <path d="M43 22 L58 37 M58 22 L43 37" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<!-- ============================================================
+     CONTROL DE AUDIO — silencio y volumen (visible en toda la app)
+     ============================================================ -->
+<div class="audio-controls" id="audio-controls">
+  <button type="button" class="audio-btn" id="btn-mute" aria-label="Silenciar sonido" aria-pressed="false">
+    <svg class="audio-icon"><use href="#icon-speaker-on" id="audio-icon-use"></use></svg>
+  </button>
+  <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+</div>
+
+<!-- ============================================================
+     FONDO AMBIENTAL — se ve detrás de todas las pantallas:
+     degradado oscuro + rayos de luz + partículas que flotan
+     ============================================================ -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="ambient-rays"></div>
+  <div class="ambient-sparkles" id="ambient-sparkles"></div>
+</div>
+
+<!-- Capas de partículas para victorias (corazones cayendo + confeti) -->
+<div class="hearts-rain" id="hearts-rain" aria-hidden="true"></div>
+<div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ============================================================
+       PANTALLA 1 — Bienvenida
+       ============================================================ -->
+  <section class="screen screen--bienvenida is-active" id="screen-bienvenida" data-screen="bienvenida">
+    <div class="teaser-machine" id="teaser-machine" aria-hidden="true">
+      <div class="teaser-bulbs" id="teaser-bulbs"></div>
+      <div class="teaser-body">
+        <div class="teaser-window">
+          <span class="teaser-symbol">❤</span>
+          <span class="teaser-symbol">✦</span>
+          <span class="teaser-symbol">❤</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="title-marquee reveal-item" id="main-title"><span>❤️ Casino del Amor ❤️</span></h1>
+
+    <div class="intro-text reveal-item" id="intro-text">
+      <p>Hay casinos donde las personas apuestan dinero.</p>
+      <p>Este es diferente.</p>
+      <p>Aquí solamente se apuestan sonrisas, tiempo juntos y recuerdos.</p>
+      <p>Todos los premios fueron hechos con muchoooo cariño.</p>
+      <p class="intro-question">¿Lista para jugar?</p>
+    </div>
+
+    <form class="name-form reveal-item" id="form-nombre" autocomplete="off">
+      <label for="input-nombre" class="sr-only">Tu nombre</label>
+      <input type="text" id="input-nombre" name="nombre" placeholder="Ingresa tu nombre" maxlength="40" required>
+      <button type="submit" class="btn btn--gold">
+        <span>Entrar</span>
+      </button>
+    </form>
+
+    <div class="welcome-feedback" id="welcome-feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================================================
+       PANTALLA 2 — Reglas
+       ============================================================ -->
+  <section class="screen screen--reglas" id="screen-reglas" data-screen="reglas">
+    <div class="rules-card">
+      <span class="rules-eyebrow">Antes de comenzar</span>
+      <h2 class="rules-title">Las reglas del corazón</h2>
+      <ul class="rules-list">
+        <li>
+          <svg class="rules-icon"><use href="#icon-coin-heart"></use></svg>
+          <span>Solo tienes <strong>3 monedas del amor</strong>.</span>
+        </li>
+        <li>
+          <svg class="rules-icon"><use href="#icon-coin-heart"></use></svg>
+          <span>Cada moneda permite <strong>un giro</strong>.</span>
+        </li>
+        <li>
+          <svg class="rules-icon"><use href="#icon-coin-heart"></use></svg>
+          <span>Cuando las gastes, no podrás volver a jugar ojitoo.</span>
+        </li>
+        <li>
+          <svg class="rules-icon"><use href="#icon-coin-heart"></use></svg>
+          <span>Todos los premios fueron elegidos <strong>con mucho cariño</strong>.</span>
+        </li>
+        <li>
+          <svg class="rules-icon"><use href="#icon-coin-heart"></use></svg>
+          <span>Cada premio podrás reclamarlo <strong>cuando tú quieras preciosa</strong>.</span>
+        </li>
+      </ul>
+      <button class="btn btn--red" id="btn-comenzar">
+        <span>Comenzar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANTALLA 3 — La máquina tragamonedas
+       ============================================================ -->
+  <section class="screen screen--maquina" id="screen-maquina" data-screen="maquina">
+
+    <div class="coins-display" id="coins-display" aria-live="polite">
+      <span class="coins-label">Monedas del Amor</span>
+      <span class="coins-hearts">
+        <span class="coin-heart" data-coin-index="0">❤️</span>
+        <span class="coin-heart" data-coin-index="1">❤️</span>
+        <span class="coin-heart" data-coin-index="2">❤️</span>
+      </span>
+    </div>
+
+    <div class="machine-rig" id="machine-rig">
+      <div class="slot-machine" id="slot-machine">
+        <div class="machine-led-frame" id="machine-led-frame"></div>
+
+        <div class="machine-cabinet">
+          <div class="machine-top-panel">
+            <span class="machine-top-text">Casino del Amor</span>
+          </div>
+
+          <div class="machine-screen">
+            <div class="reel-window" id="reel-window-1"><div class="reel-strip" id="reel-strip-1"></div></div>
+            <div class="reel-window" id="reel-window-2"><div class="reel-strip" id="reel-strip-2"></div></div>
+            <div class="reel-window" id="reel-window-3"><div class="reel-strip" id="reel-strip-3"></div></div>
+            <div class="payline" aria-hidden="true"></div>
+          </div>
+
+          <div class="machine-base">
+            <span class="machine-base-text">Apuesta: sonrisas · tiempo · recuerdos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="machine-lever" id="machine-lever" role="button" tabindex="0" aria-label="Tirar de la palanca para girar">
+        <div class="lever-track"></div>
+        <div class="lever-arm" id="lever-arm">
+          <div class="lever-knob"></div>
+        </div>
+        <div class="lever-base"></div>
+      </div>
+    </div>
+
+    <p class="machine-hint" id="machine-hint">Tira de la palanca para girar</p>
+  </section>
+
+  <!-- ============================================================
+       PANTALLA 4 — Carta final y cupones
+       ============================================================ -->
+  <section class="screen screen--final" id="screen-final" data-screen="final">
+    <div class="letter-card">
+      <span class="letter-seal">
+        <svg class="letter-seal-icon"><use href="#icon-beso"></use></svg>
+      </span>
+      <p class="letter-text">
+        Gracias por jugar.<br><br>
+        Espero que cada premio se convierta en un bonito recuerdo para nosotros.<br><br>
+        Con mucho cariño,<br>
+        <span class="letter-signature">Tu sapito 🐥❤️</span>
+      </p>
+    </div>
+
+    <div class="coupons-wrap">
+      <h3 class="coupons-title">Tus premios</h3>
+      <ul class="coupons-list" id="coupons-list"><!-- generado por JS --></ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     MODAL DE PREMIO (victoria normal y jackpot comparten estructura)
+     ============================================================ -->
+<div class="modal-overlay" id="win-modal" aria-hidden="true">
+  <div class="win-card" id="win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-icon-wrap" id="win-icon-wrap">
+      <svg class="win-icon" id="win-icon"><use id="win-icon-use" href="#icon-beso"></use></svg>
+    </div>
+    <h2 class="win-title" id="win-title">FELICIDADES ❤️</h2>
+    <p class="win-subtitle" id="win-subtitle">Has ganado</p>
+    <p class="win-prize" id="win-prize-title">Un premio especial</p>
+    <p class="win-desc" id="win-prize-desc">Disponible para reclamar cuando quieras.</p>
+    <button class="btn btn--gold" id="btn-aceptar-premio"><span>Aceptar</span></button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="claim-modal" aria-hidden="true">
+  <div class="claim-card" role="dialog" aria-modal="true" aria-labelledby="claim-title">
+    <h2 class="sr-only" id="claim-title">Premio reclamado</h2>
+    <div class="envelope" id="claim-envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body"></div>
+      <div class="envelope-letter">
+        <p>❤️ Has reclamado este premio.<br>Prometo cumplirlo lo antes posible.<br>Gracias por jugar en mi Casino del Amor.</p>
+      </div>
+    </div>
+    <button class="btn btn--gold" id="btn-cerrar-claim" type="button"><span>Cerrar</span></button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
